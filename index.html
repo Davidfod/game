@@ -1,0 +1,32 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyber: crie e jogue</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><a class="logo" href="#inicio">CYBER</a>
+<nav><a href="#inicio">Jogos</a><a href="#loja">Loja</a><a href="#roupas">Criar roupa</a><a href="#acessorios">Criar acessório</a><a href="#perfil">Perfil</a></nav>
+<div id="conta"></div></header>
+<main>
+<section id="inicio">
+<div class="hero"><div><h1>Construa mundos. Entre neles.</h1><p>Crie sua conta, vista seu avatar e baixe os aplicativos do Cyber.</p>
+<div class="dl"><article><h3>Cyber Studios</h3><p>Editor onde se criam os jogos e itens do Cyber.</p><button data-dl="studios">Baixar Cyber Studios</button></article>
+<article><h3>Cyber Game</h3><p>Aplicativo onde se jogam os jogos publicados.</p><button class="alt" data-dl="game">Baixar Cyber Game</button></article></div></div>
+<canvas id="hero" width="360" height="440" aria-label="Avatar R15, arraste para girar"></canvas></div>
+<h2>Jogos publicados</h2><div id="jogos" class="grid"></div></section>
+<section id="loja"><h2>Loja de itens</h2><div id="filtros"></div><div id="itens" class="grid"></div></section>
+<section id="roupas"><h2>Criar roupa</h2><div class="cols"><form id="fr" class="box">
+<label>Tipo<select name="tipo"><option>Camisa</option><option>T-Shirt</option><option>Calça</option></select></label>
+<label>Imagem<input name="img" type="file" accept="image/*" required></label>
+<label>Nome do item<input name="nome" maxlength="30" required></label>
+<label>Preço em moedas<input name="preco" type="number" min="0" max="100000" value="10" required></label>
+<button>Publicar</button></form>
+<div><canvas id="tpl" width="585" height="559"></canvas><small>Molde 585×559 px. A imagem é recortada para preencher o molde.</small></div></div></section>
+<section id="acessorios"><h2>Criar acessório bloco por bloco</h2><div class="cols"><div class="box">
+<div class="row"><button type="button" id="add">Adicionar bloco</button><button type="button" id="dup" class="ghost">Duplicar</button><button type="button" id="del" class="ghost">Remover</button></div>
+<label>Bloco selecionado<select id="sel"></select></label><div id="props"></div>
+<form id="fa"><label>Nome do acessório<input name="nome" maxlength="30" required></label>
+<label>Preço em moedas<input name="preco" type="number" min="0" max="100000" value="25" required></label><button>Publicar</button></form></div>
+<div><canvas id="ac" width="460" height="520"></canvas><small>Arraste para girar. O ponto 0,0,0 é o centro da cabeça.</small></div></div></section>
+<section id="perfil"><h2>Perfil</h2><div id="pf"></div></section>
+</main>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script src="script.js"></script></body></html>
